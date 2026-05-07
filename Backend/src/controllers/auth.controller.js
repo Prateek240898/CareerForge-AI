@@ -43,7 +43,13 @@ async function registerUser(req, res) {
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         );
-        res.cookie("token", token);
+        
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "None",
+            maxAge: 24 * 60 * 60 * 1000 // 1 day
+        });
 
         return res.status(201).json({
             status: true,
@@ -100,8 +106,14 @@ async function loginUser(req, res) {
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         );
-        res.cookie("token", token);
-
+        
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "None",
+            maxAge: 24 * 60 * 60 * 1000 // 1 day
+        });
+        
         return res.status(200).json({
             status: true,
             message: "User logged-in successfully",
